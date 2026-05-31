@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>压铸模具热疲劳寿命模拟系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>🔥 压铸模具热疲劳寿命模拟系统</h1>
+      <p class="subtitle">实时温度场 · 热应力分析 · 疲劳寿命预测</p>
+    </header>
+
+    <div class="main-content">
+      <aside class="control-panel">
+        <div class="panel-section">
+          <h2>⚙️ 工艺参数</h2>
+          <div class="param-group">
+            <label>
+              <span class="param-label">浇注温度 (°C)</span>
+              <input type="range" id="pouringTemp" min="600" max="900" value="720" step="10">
+              <span class="param-value" id="pouringTempValue">720</span>
+            </label>
+            <label>
+              <span class="param-label">冷却时间 (s)</span>
+              <input type="range" id="coolingTime" min="5" max="60" value="20" step="1">
+              <span class="param-value" id="coolingTimeValue">20</span>
+            </label>
+            <label>
+              <span class="param-label">模具初始温度 (°C)</span>
+              <input type="range" id="moldInitTemp" min="100" max="400" value="200" step="10">
+              <span class="param-value" id="moldInitTempValue">200</span>
+            </label>
+            <label>
+              <span class="param-label">顶出温度 (°C)</span>
+              <input type="range" id="ejectionTemp" min="200" max="500" value="300" step="10">
+              <span class="param-value" id="ejectionTempValue">300</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>🎮 模拟控制</h2>
+          <div class="control-buttons">
+            <button id="startBtn" class="btn btn-primary">▶ 开始模拟</button>
+            <button id="pauseBtn" class="btn btn-warning" disabled>⏸ 暂停</button>
+            <button id="resetBtn" class="btn btn-secondary">↺ 重置</button>
+            <button id="stepBtn" class="btn btn-info">⏭ 单步</button>
+          </div>
+          <div class="speed-control">
+            <label>
+              <span class="param-label">模拟速度</span>
+              <input type="range" id="simSpeed" min="0.5" max="5" value="2" step="0.5">
+              <span class="param-value" id="simSpeedValue">2x</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>💾 数据管理</h2>
+          <div class="data-controls">
+            <input type="text" id="paramName" placeholder="工艺方案名称" value="方案1">
+            <button id="saveBtn" class="btn btn-success">💾 保存参数</button>
+            <button id="loadBtn" class="btn btn-info">📂 加载方案</button>
+            <button id="snapshotBtn" class="btn btn-primary">📸 保存快照</button>
+          </div>
+          <div id="paramsList" class="params-list"></div>
+        </div>
+
+        <div class="panel-section">
+          <h2>📊 实时数据</h2>
+          <div class="realtime-data">
+            <div class="data-item">
+              <span class="data-label">循环次数</span>
+              <span class="data-value" id="cycleCount">0</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">当前周期相位</span>
+              <span class="data-value" id="cyclePhase">待机</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">型腔最高温度</span>
+              <span class="data-value" id="maxTemp">200 °C</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">型腔最低温度</span>
+              <span class="data-value" id="minTemp">200 °C</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">最大热应力</span>
+              <span class="data-value" id="maxStress">0 MPa</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">应力幅</span>
+              <span class="data-value" id="stressRange">0 MPa</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">疲劳损伤累积</span>
+              <span class="data-value" id="fatigueDamage">0.00%</span>
+            </div>
+            <div class="data-item critical">
+              <span class="data-label">预测剩余寿命</span>
+              <span class="data-value" id="remainingLife">-- 次</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>⚠️ 裂纹预警</h2>
+          <div id="crackWarning" class="crack-warning">
+            <p class="no-crack">暂无裂纹萌生</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="visualization-area">
+        <div class="view-tabs">
+          <button class="tab-btn active" data-view="temperature">🌡️ 温度场</button>
+          <button class="tab-btn" data-view="stress">💪 应力场</button>
+          <button class="tab-btn" data-view="fatigue">🔄 疲劳损伤</button>
+          <button class="tab-btn" data-view="crack">💔 裂纹分布</button>
+        </div>
+
+        <div class="canvas-container">
+          <canvas id="moldCanvas" width="800" height="600"></canvas>
+          <div class="color-bar">
+            <div class="color-bar-title" id="colorBarTitle">温度 (°C)</div>
+            <div class="color-bar-gradient" id="colorBarGradient"></div>
+            <div class="color-bar-labels">
+              <span id="colorBarMin">200</span>
+              <span id="colorBarMid">460</span>
+              <span id="colorBarMax">720</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-container">
+          <div class="chart-box">
+            <h3>温度周期曲线</h3>
+            <canvas id="tempChart" width="400" height="150"></canvas>
+          </div>
+          <div class="chart-box">
+            <h3>应力循环曲线</h3>
+            <canvas id="stressChart" width="400" height="150"></canvas>
+          </div>
+        </div>
+
+        <div class="cycle-indicator">
+          <div class="cycle-stages">
+            <div class="stage" id="stage-pouring">
+              <div class="stage-icon">🔥</div>
+              <div class="stage-label">浇注</div>
+            </div>
+            <div class="stage-line"></div>
+            <div class="stage" id="stage-filling">
+              <div class="stage-icon">💧</div>
+              <div class="stage-label">充型</div>
+            </div>
+            <div class="stage-line"></div>
+            <div class="stage" id="stage-cooling">
+              <div class="stage-icon">❄️</div>
+              <div class="stage-label">冷却</div>
+            </div>
+            <div class="stage-line"></div>
+            <div class="stage" id="stage-ejection">
+              <div class="stage-icon">⬆️</div>
+              <div class="stage-label">顶出</div>
+            </div>
+            <div class="stage-line"></div>
+            <div class="stage" id="stage-spraying">
+              <div class="stage-icon">💨</div>
+              <div class="stage-label">喷涂</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/thermalModel.js"></script>
+  <script src="js/stressModel.js"></script>
+  <script src="js/fatigueModel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

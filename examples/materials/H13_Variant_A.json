@@ -1,0 +1,103 @@
+{
+  "name": "H13 Tool Steel (Variant A)",
+  "category": "hot_work_steel",
+  "description": "改良型H13热作模具钢，适用于高温压铸模具",
+  "supplier": "Advanced Steel Co., Ltd.",
+  "properties": {
+    "elasticModulus": {
+      "value": 210000000000,
+      "unit": "Pa",
+      "temperature": 25
+    },
+    "poissonRatio": {
+      "value": 0.3,
+      "unit": null,
+      "temperature": null
+    },
+    "thermalExpansionCoeff": {
+      "value": 0.000012,
+      "unit": "1/K",
+      "temperature": 25
+    },
+    "yieldStrength": {
+      "value": 800000000,
+      "unit": "Pa",
+      "temperature": 25
+    },
+    "yieldStrength_500C": {
+      "value": 550000000,
+      "unit": "Pa",
+      "temperature": 500
+    },
+    "yieldStrength_600C": {
+      "value": 400000000,
+      "unit": "Pa",
+      "temperature": 600
+    },
+    "ultimateTensileStrength": {
+      "value": 1000000000,
+      "unit": "Pa",
+      "temperature": 25
+    },
+    "thermalConductivity": {
+      "value": 35,
+      "unit": "W/(m·K)",
+      "temperature": 25
+    },
+    "specificHeat": {
+      "value": 470,
+      "unit": "J/(kg·K)",
+      "temperature": 25
+    },
+    "density": {
+      "value": 7850,
+      "unit": "kg/m³",
+      "temperature": null
+    },
+    "hardness": {
+      "value": 48,
+      "unit": "HRC",
+      "temperature": null
+    },
+    "creepCoefficient": {
+      "value": 0.000000000000000000035,
+      "unit": "1/(Pa·s)",
+      "temperature": null
+    },
+    "creepStressExponent": {
+      "value": 5.0,
+      "unit": null,
+      "temperature": null
+    },
+    "creepActivationEnergy": {
+      "value": 250000,
+      "unit": "J/mol",
+      "temperature": null
+    },
+    "fatigueStrengthCoeff": {
+      "value": 1200000000,
+      "unit": "Pa",
+      "temperature": null
+    },
+    "fatigueStrengthExponent": {
+      "value": 0.12,
+      "unit": null,
+      "temperature": null
+    },
+    "parisC": {
+      "value": 0.000000000015,
+      "unit": "m/(cycle·(Pa·√m)^m)",
+      "temperature": null
+    },
+    "parisM": {
+      "value": 3.0,
+      "unit": null,
+      "temperature": null
+    },
+    "criticalCrackLength": {
+      "value": 0.005,
+      "unit": "m",
+      "temperature": null
+    }
+  }
+}

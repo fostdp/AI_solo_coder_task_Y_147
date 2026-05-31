@@ -1,0 +1,76 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<jenkins.model.Jenkins>
+  <systemMessage>压铸模具热疲劳寿命监测系统 - CI/CD 自动化平台</systemMessage>
+  <numExecutors>4</numExecutors>
+  <mode>NORMAL</mode>
+  <scmCheckoutRetryCount>3</scmCheckoutRetryCount>
+  <label>master built-in</label>
+  <projectNamingStrategy class="jenkins.model.ProjectNamingStrategy$DefaultProjectNamingStrategy"/>
+  <workspaceDir>${JENKINS_HOME}/workspace/${ITEM_FULL_NAME}</workspaceDir>
+  <buildsDir>${ITEM_ROOTDIR}/builds</buildsDir>
+  <jdks/>
+  <viewsTabBar class="hudson.views.DefaultViewsTabBar"/>
+  <myViewsTabBar class="hudson.views.DefaultMyViewsTabBar"/>
+  <globalNodeProperties>
+    <hudson.slaves.EnvironmentVariablesNodeProperty>
+      <envVars serialization="custom">
+        <unserializable-parents/>
+        <tree-map>
+          <default>
+            <comparator class="hudson.util.CaseInsensitiveComparator"/>
+          </default>
+          <no-comparator/>
+          <entry>
+            <string>APP_NAME</string>
+            <string>die-casting-main-app</string>
+          </entry>
+          <entry>
+            <string>APP_VERSION</string>
+            <string>2.0.0</string>
+          </entry>
+          <entry>
+            <string>NODE_VERSION</string>
+            <string>16.x</string>
+          </entry>
+        </tree-map>
+      </envVars>
+    </hudson.slaves.EnvironmentVariablesNodeProperty>
+  </globalNodeProperties>
+  <disableRememberMe>false</disableRememberMe>
+  <projectNamingStrategy class="jenkins.model.ProjectNamingStrategy$DefaultProjectNamingStrategy"/>
+  <views>
+    <hudson.model.AllView>
+      <owner class="jenkins.model.Jenkins" reference="../../.."/>
+      <name>all</name>
+      <filterExecutors>false</filterExecutors>
+      <filterQueue>false</filterQueue>
+      <properties class="hudson.model.View$PropertyList"/>
+    </hudson.model.AllView>
+    <hudson.model.ListView>
+      <owner class="jenkins.model.Jenkins" reference="../../.."/>
+      <name>CI/CD</name>
+      <filterExecutors>false</filterExecutors>
+      <filterQueue>false</filterQueue>
+      <properties class="hudson.model.View$PropertyList">
+        <hudson.model.ListView$IncludeExcludeIncludesProperty>
+          <includePattern>die-casting.*</includePattern>
+        </hudson.model.ListView$IncludeExcludeIncludesProperty>
+      </properties>
+    </hudson.model.ListView>
+  </views>
+  <primaryView>CI/CD</primaryView>
+  <slaveAgentPort>50000</slaveAgentPort>
+  <tag></tag>
+  <caches>
+    <globalBuildDiscarder>
+      <discardOldBuilds>
+        <strategy>
+          <daysToKeep>30</daysToKeep>
+          <numToKeep>100</numToKeep>
+          <artifactDaysToKeep>-1</artifactDaysToKeep>
+          <artifactNumToKeep>-1</artifactNumToKeep>
+        </strategy>
+      </discardOldBuilds>
+    </globalBuildDiscarder>
+  </caches>
+</jenkins.model.Jenkins>
